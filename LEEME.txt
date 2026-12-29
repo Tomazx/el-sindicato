@@ -32,6 +32,8 @@ La foto se actualiza sola cuando la persona la cambia. Depende de servicios grat
 
 LINK DEL DISCORD
 En datos.js, en "discord", va una invitación que no venza y sin límite de usos.
+Según la ayuda de Discord, solo los servidores de Comunidad pueden crear invitaciones que no vencen;
+en los demás duran 30 días como máximo. Se activa en Ajustes del servidor, Activar comunidad.
 Con eso aparecen los botones, la cantidad de miembros y el ícono real del servidor como logo.
 
 
@@ -66,6 +68,11 @@ Si se filtra, se borra ese webhook en Discord y se crea otro.
 Si el envío falla, la página ofrece copiar la solicitud para que nadie la pierda.
 
 La edad mínima (13, la que pide Discord) se cambia en datos.js y también arriba en functions/api/solicitud.js.
+
+
+CRÉDITO DE ABAJO
+El © y el mini perfil de tomazxx11 están al final de index.html, donde dice "Página hecha por".
+La foto y la placa son imagenes/tomazxx11.webp y imagenes/tomazxx11-placa.webp.
 
 
 QUÉ ES CADA ARCHIVO

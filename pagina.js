@@ -61,6 +61,13 @@
       n.src = url;
     });
   }
+  /* Copia un texto. Si el navegador no deja, lo selecciona y prueba a la antigua. */
+  async function copia(texto, selecciona) {
+    try { await navigator.clipboard.writeText(texto); return true; } catch (e) {
+      selecciona();
+      try { return document.execCommand('copy'); } catch (e2) { return false; }
+    }
+  }
 
   function ponLogo(url) {
     todos('[data-emblema]').forEach((img) => cambiaImagen(img, url).then(() => img.classList.add('es-foto')).catch(() => {}));
@@ -84,8 +91,8 @@
   if (txt(D.logo)) ponLogo(txt(D.logo));
 
   /* Foto de perfil: se prueba un servicio tras otro y, si ninguno responde, queda la foto guardada. */
-  async function fotoDeDiscord(img, id) {
-    const armar = (h) => 'https://cdn.discordapp.com/avatars/' + id + '/' + h + '.png?size=512';
+  async function fotoDeDiscord(img, id, lado) {
+    const armar = (h) => 'https://cdn.discordapp.com/avatars/' + id + '/' + h + '.png?size=' + lado;
     const caminos = [
       async () => (await pide('https://japi.rest/discord/v1/user/' + id)).data.avatar,
       async () => (await pide('https://api.lanyard.rest/v1/users/' + id)).data.discord_user.avatar
@@ -111,7 +118,7 @@
     if (txt(f.rol)) pie.append(crea('p', '', txt(f.rol)));
     li.append(img, pie);
     $('retratos').append(li);
-    if (/^\d{17,20}$/.test(txt(f.discordId))) fotoDeDiscord(img, txt(f.discordId));
+    if (/^\d{17,20}$/.test(txt(f.discordId))) fotoDeDiscord(img, txt(f.discordId), 512);
   });
 
   /* ---------- historial ---------- */
@@ -379,12 +386,30 @@
     });
 
     $('copiar').addEventListener('click', async () => {
-      const t = $('solicitud'); let bien = false;
-      try { await navigator.clipboard.writeText(t.value); bien = true; } catch (e) {
-        t.focus(); t.select();
-        try { bien = document.execCommand('copy'); } catch (e2) { bien = false; }
-      }
+      const t = $('solicitud'), bien = await copia(t.value, () => { t.focus(); t.select(); });
       $('copiarAviso').textContent = bien ? 'Copiada. Ahora pégala en el Discord.' : 'Tu navegador no dejó copiar. Mantén presionado el texto y cópialo a mano.';
     });
+  })();
+
+  /* ---------- quién hizo la página ---------- */
+  (() => {
+    const perfil = $('perfil'), usuario = $('perfilUsuario'), boton = $('copiarUsuario'), texto = $('creditoTexto');
+    const normal = [texto.textContent, boton.textContent];
+    let reloj;
+    boton.hidden = false;
+    boton.addEventListener('click', async () => {
+      const bien = await copia(usuario.textContent, () => getSelection().selectAllChildren(usuario));
+      texto.textContent = bien ? 'Ahora pégalo en Discord' : 'Cópialo a mano';
+      boton.textContent = bien ? 'Copiado' : normal[1];
+      clearTimeout(reloj);
+      reloj = setTimeout(() => { texto.textContent = normal[0]; boton.textContent = normal[1]; }, 5000);
+    });
+
+    const id = (/\/users\/(\d{17,20})$/.exec(perfil.getAttribute('href') || '') || [])[1];
+    if (!id) { perfil.addEventListener('click', () => boton.click()); return; }
+    /* La foto de Discord se pide recién cuando el pie está por verse. */
+    new IntersectionObserver((vistos, ojo) => {
+      if (vistos.some((v) => v.isIntersecting)) { ojo.disconnect(); fotoDeDiscord(perfil.querySelector('img'), id, 256); }
+    }, { rootMargin: '500px' }).observe(perfil);
   })();
 })();

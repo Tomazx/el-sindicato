@@ -330,15 +330,37 @@ h1 span + span { color: var(--fosforo); }
 
 /* ---------- pie ---------- */
 .pie { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 26px 32px; padding: clamp(44px, 5vw, 76px) var(--margen) 36px; border-top: 1px solid var(--linea); }
-.pie img { width: 84px; height: 84px; }
+.pie > img { width: 84px; height: 84px; }
 .pie-lema { font: 800 clamp(1.5rem, 2.4vw, 2.25rem)/1 var(--titulo); text-transform: uppercase; }
 .pie-enlaces { display: flex; flex-wrap: wrap; gap: 4px 26px; }
 .pie-enlaces a { padding: 10px 0; font-weight: 500; text-underline-offset: 6px; text-decoration-color: var(--fosforo); text-decoration-thickness: 2px; }
-.pie-legal { grid-column: 1 / -1; color: var(--tenue); font-size: .9063rem; }
+.pie-base { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 26px 48px; margin-top: 10px; padding-top: 22px; border-top: 1px solid var(--linea); }
+.pie-legal { flex: 1 1 260px; color: var(--tenue); font-size: .9063rem; }
+.credito { order: 1; flex: 0 1 348px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; color: var(--tenue); font-size: .9063rem; }
+.credito button { min-height: 44px; padding: 0; border: 0; background: none; color: var(--hueso); font-weight: 500; text-decoration: underline var(--fosforo) 2px; text-underline-offset: 6px; }
+.credito button:hover { color: var(--fosforo); }
+/* mini perfil: imita la placa de Discord de tomazxx11 */
+.perfil {
+  flex: 1 1 100%; display: grid; grid-template-columns: 60px minmax(0, 1fr); align-items: center; gap: 0 14px; min-height: 90px; padding: 14px 16px;
+  border: 1px solid var(--linea); border-radius: 2px; color: var(--hueso); text-decoration: none; cursor: pointer; transition: border-color .16s;
+  /* los ojos van pegados a la derecha, pero nunca parten antes de 164px para no tapar el nombre */
+  background: linear-gradient(90deg, #000 6%, transparent 46%) max(164px, 100%) 0 / 184px 100% no-repeat, #000 url("imagenes/tomazxx11-placa.webp") max(164px, 100%) 0 / auto 100% no-repeat;
+}
+.perfil img { grid-row: 1 / 3; width: 60px; height: 60px; border-radius: 50%; }
+.perfil b {
+  align-self: end; justify-self: start; padding: 2px 4px 0 0; font: 400 1.8125rem/1 "New Rocker", var(--titulo);
+  background: linear-gradient(90deg, #ff2b2b, #8e8e93 50%, #ff2b2b) 0 0 / 200% 100%; -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.perfil > span { align-self: start; display: flex; align-items: center; gap: 7px; font-size: .9688rem; line-height: 1.5; }
+.perfil svg { flex: none; width: 17px; height: 17px; fill: var(--tenue); }
+.perfil:hover, .perfil:focus-visible { border-color: #ff2b2b; }
+.perfil:hover b, .perfil:focus-visible b { animation: placa 2.6s linear infinite; }
+@keyframes placa { to { background-position: -200% 0; } }
 @media (max-width: 760px) {
   .pie { grid-template-columns: auto minmax(0, 1fr); }
-  .pie img { width: 68px; height: 68px; }
+  .pie > img { width: 68px; height: 68px; }
   .pie-enlaces { grid-column: 1 / -1; }
+  .credito { order: 0; flex: 1 1 100%; max-width: 430px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
