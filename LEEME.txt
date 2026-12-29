@@ -73,6 +73,7 @@ La edad mínima (13, la que pide Discord) se cambia en datos.js y también arrib
 CRÉDITO DE ABAJO
 El © y el mini perfil de tomazxx11 están al final de index.html, donde dice "Página hecha por".
 La foto y la placa son imagenes/tomazxx11.webp y imagenes/tomazxx11-placa.webp.
+El piso con las manos es imagenes/piso.webp, y imagenes/piso-movil.webp en celulares.
 
 
 QUÉ ES CADA ARCHIVO
