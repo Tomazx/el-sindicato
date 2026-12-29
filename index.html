@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>El Sindicato | Facción de BRM5</title>
+<meta name="description" content="Facción y comunidad de Discord de Blackhawk Rescue Mission 5. El respeto se gana, la lealtad se demuestra.">
+<meta name="theme-color" content="#5b7040">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_419">
+<meta property="og:title" content="El Sindicato">
+<meta property="og:description" content="Facción y comunidad de Discord de Blackhawk Rescue Mission 5. El respeto se gana, la lealtad se demuestra.">
+<meta property="og:url" content="https://tomazx.github.io/el-sindicato/">
+<meta property="og:site_name" content="El Sindicato">
+<meta property="og:image" content="https://tomazx.github.io/el-sindicato/imagenes/tarjeta.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Tres operadores con visión nocturna y el nombre El Sindicato">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://tomazx.github.io/el-sindicato/">
+<link rel="icon" href="imagenes/icono.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="imagenes/icono-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Big+Shoulders+Stencil:opsz,wght@10..72,700..900&display=swap">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<a class="saltar" href="#quienes">Ir al contenido</a>
+
+<header class="barra" id="barra">
+  <a class="marca" href="#inicio"><img src="imagenes/emblema.svg" alt="" width="54" height="54" data-emblema><span>El Sindicato</span></a>
+  <button class="menu-boton" id="menuBoton" type="button" aria-expanded="false" aria-controls="menu"><span class="menu-rayas" aria-hidden="true"></span><span class="menu-texto">Menú</span></button>
+  <nav class="menu" id="menu" aria-label="Secciones">
+    <a href="#quienes">Quiénes somos</a>
+    <a href="#fundadores">Fundadores</a>
+    <a href="#historial">Historial</a>
+    <a href="#galeria">Galería</a>
+    <a href="#reglamento">Reglamento</a>
+    <a class="boton boton-chico" href="#ingreso">Solicitar ingreso</a>
+  </nav>
+</header>
+
+<main>
+  <section class="portada" id="inicio">
+    <div class="escena" id="escena" aria-hidden="true">
+      <picture class="noche">
+        <source media="(max-aspect-ratio: 4/5)" srcset="imagenes/portada-noche-movil.webp">
+        <img src="imagenes/portada-noche.webp" alt="" fetchpriority="high">
+      </picture>
+      <div class="visor" id="visor">
+        <div class="tubo">
+          <picture class="visor-foto">
+            <source media="(max-aspect-ratio: 4/5)" srcset="imagenes/portada-nvg-movil.webp">
+            <img src="imagenes/portada-nvg.webp" alt="">
+          </picture>
+          <i class="grano"></i>
+        </div>
+      </div>
+    </div>
+    <div class="portada-texto">
+      <h1><span>El respeto se gana.</span> <span>La lealtad se demuestra.</span></h1>
+      <div class="portada-pie">
+        <p>Somos El Sindicato, facción de Blackhawk Rescue Mission 5 y comunidad de Discord.</p>
+        <div class="acciones">
+          <a class="boton" href="#ingreso">Solicitar ingreso</a>
+          <a class="boton boton-linea" href="#quienes">Conócenos</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="quienes" id="quienes">
+    <div class="quienes-parche"><img src="imagenes/emblema.svg" alt="Emblema de El Sindicato" width="400" height="400" loading="lazy" data-emblema></div>
+    <div class="quienes-texto">
+      <h2>Una sola facción. <br>Una misma familia.</h2>
+      <p>Somos <strong>El Sindicato</strong>, una facción y comunidad de Discord que reúne a personas con ganas de compartir, participar y construir algo juntos. Nos representan la unión, la disciplina, el respeto y la lealtad.</p>
+      <p>Cada integrante aporta a la identidad y al crecimiento de nuestra comunidad.</p>
+      <p class="discord-vivo" data-discord-vivo hidden></p>
+    </div>
+  </section>
+
+  <ul class="valores" aria-label="Lo que nos representa">
+    <li>Unión</li><li>Disciplina</li><li>Respeto</li><li>Lealtad</li>
+  </ul>
+
+  <section class="fundadores" id="fundadores">
+    <div class="titular">
+      <h2>Fundadores</h2>
+      <p>Quienes dieron inicio a El Sindicato.</p>
+    </div>
+    <ul class="retratos" id="retratos"></ul>
+  </section>
+
+  <section class="historial" id="historial">
+    <img class="historial-foto" id="historialFoto" alt="" loading="lazy">
+    <article class="hoja">
+      <img class="hoja-sello" src="imagenes/emblema.svg" alt="" width="120" height="120" loading="lazy" data-emblema>
+      <h2>Historial</h2>
+      <div id="historialTexto"></div>
+    </article>
+    <ol class="registros" id="registros" hidden></ol>
+  </section>
+
+  <section class="galeria" id="galeria">
+    <div class="titular">
+      <h2>Galería</h2>
+      <p id="galeriaNota">Fotografías y recuerdos de nuestra comunidad.</p>
+    </div>
+    <div class="mosaico" id="mosaico"></div>
+  </section>
+
+  <section class="reglamento" id="reglamento">
+    <div class="reglamento-titulo">
+      <h2>Reglamento</h2>
+      <p>Conoce y respeta nuestras normas para mantener el orden y la disciplina.</p>
+    </div>
+    <div class="reglamento-lista"><ol class="reglas" id="reglas"></ol></div>
+  </section>
+
+  <section class="ingreso" id="ingreso">
+    <div class="ingreso-fondo" aria-hidden="true"></div>
+    <div class="ingreso-texto">
+      <h2><span class="abre">¿</span>Quieres ser parte del Sindicato?</h2>
+      <p>Demuestra tu compromiso, cumple los requisitos y únete a nuestras filas.</p>
+      <p class="discord-vivo" data-discord-vivo hidden></p>
+    </div>
+
+    <form class="ficha" id="ficha" novalidate>
+      <div class="campo" data-campo="discord">
+        <label for="f-discord">Usuario de Discord</label>
+        <input id="f-discord" name="discord" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="40" aria-describedby="a-discord e-discord" required>
+        <p class="ayuda" id="a-discord">El nombre de usuario, no el apodo.</p>
+        <p class="error" id="e-discord"></p>
+      </div>
+      <div class="campo" data-campo="roblox">
+        <label for="f-roblox">Link de tu perfil de Roblox</label>
+        <input id="f-roblox" name="roblox" type="url" inputmode="url" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="200" placeholder="https://www.roblox.com/users/…" aria-describedby="e-roblox" required>
+        <p class="error" id="e-roblox"></p>
+      </div>
+      <div class="campo campo-medio" data-campo="pais">
+        <label for="f-pais">¿De qué país eres?</label>
+        <input id="f-pais" name="pais" type="text" autocomplete="country-name" maxlength="40" list="paises" aria-describedby="e-pais" required>
+        <datalist id="paises"></datalist>
+        <p class="error" id="e-pais"></p>
+      </div>
+      <div class="campo campo-medio" data-campo="edad">
+        <label for="f-edad">¿Qué edad tienes?</label>
+        <input id="f-edad" name="edad" type="text" inputmode="numeric" autocomplete="off" maxlength="2" aria-describedby="e-edad" required>
+        <p class="error" id="e-edad"></p>
+      </div>
+      <div class="campo" data-campo="origen">
+        <label for="f-origen">¿De dónde conociste la facción?</label>
+        <textarea id="f-origen" name="origen" rows="3" maxlength="600" aria-describedby="a-origen e-origen" required></textarea>
+        <p class="ayuda" id="a-origen">Especifica: quién te invitó, en qué servidor o dónde nos viste.</p>
+        <p class="error" id="e-origen"></p>
+      </div>
+      <fieldset class="campo" data-campo="dispositivo" aria-describedby="e-dispositivo">
+        <legend>¿En qué dispositivo juegas?</legend>
+        <div class="opciones">
+          <label><input type="radio" name="dispositivo" value="PC" id="f-dispositivo" required><span>PC</span></label>
+          <label><input type="radio" name="dispositivo" value="Celular" id="f-dispositivo-celular"><span>Celular</span></label>
+          <label><input type="radio" name="dispositivo" value="Tablet" id="f-dispositivo-tablet"><span>Tablet</span></label>
+          <label><input type="radio" name="dispositivo" value="Consola" id="f-dispositivo-consola"><span>Consola</span></label>
+        </div>
+        <p class="error" id="e-dispositivo"></p>
+      </fieldset>
+      <fieldset class="campo" data-campo="microfono" aria-describedby="e-microfono">
+        <legend>¿Puedes usar el micrófono?</legend>
+        <div class="opciones">
+          <label><input type="radio" name="microfono" value="Sí" id="f-microfono" required><span>Sí</span></label>
+          <label><input type="radio" name="microfono" value="No" id="f-microfono-no"><span>No</span></label>
+        </div>
+        <p class="error" id="e-microfono"></p>
+      </fieldset>
+      <div class="trampa" aria-hidden="true"><label for="f-web">No llenar</label><input id="f-web" name="web" type="text" tabindex="-1" autocomplete="off"></div>
+      <div class="campo ficha-envio">
+        <button class="boton" id="enviar" type="submit">Preparar solicitud</button>
+        <p class="ayuda" id="fichaNota"></p>
+      </div>
+      <div class="campo listo" id="listo" tabindex="-1" hidden>
+        <h3 id="listoTitulo"></h3>
+        <p id="listoTexto"></p>
+        <textarea id="solicitud" rows="9" readonly aria-label="Tu solicitud"></textarea>
+        <div class="acciones">
+          <button class="boton" id="copiar" type="button">Copiar solicitud</button>
+          <a class="boton boton-linea" data-discord-link target="_blank" rel="noopener" hidden>Abrir el Discord</a>
+        </div>
+        <p class="ayuda" id="copiarAviso" role="status"></p>
+      </div>
+    </form>
+  </section>
+</main>
+
+<footer class="pie">
+  <img src="imagenes/emblema.svg" alt="" width="84" height="84" loading="lazy" data-emblema>
+  <p class="pie-lema">El respeto se gana, <br>la lealtad se demuestra.</p>
+  <nav class="pie-enlaces" aria-label="Pie de página">
+    <a href="#inicio">Volver arriba</a>
+    <a href="#reglamento">Reglamento</a>
+    <a data-discord-link target="_blank" rel="noopener" hidden>Discord</a>
+  </nav>
+  <p class="pie-legal">Comunidad hecha por jugadores. No está afiliada a Roblox ni a PLATINUM FIVE.</p>
+</footer>
+
+<dialog class="visor-fotos" id="visorFotos" aria-label="Foto ampliada">
+  <figure><img id="fotoGrande" alt=""><figcaption id="fotoTexto"></figcaption></figure>
+  <button type="button" class="foto-cerrar" id="fotoCerrar">Cerrar</button>
+  <button type="button" class="foto-ant" id="fotoAnt" aria-label="Foto anterior"></button>
+  <button type="button" class="foto-sig" id="fotoSig" aria-label="Foto siguiente"></button>
+</dialog>
+
+<script src="datos.js"></script>
+<script src="pagina.js"></script>
+</body>
+</html>

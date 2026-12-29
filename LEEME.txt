@@ -1,0 +1,77 @@
+PÁGINA DE EL SINDICATO
+
+VERLA
+Doble clic en index.html.
+
+
+CAMBIAR TEXTOS, FOTOS Y REGLAS
+Todo está en un solo archivo: datos.js. Se abre con cualquier editor de texto, se cambia,
+se guarda y se recarga la página.
+
+Tres cuidados para no romperla:
+  - Los textos cortos van entre comillas "así" y el lore entre comillas invertidas `así`.
+  - Cada línea termina en coma.
+  - No borrar llaves { } ni corchetes [ ].
+Si la página queda sin fundadores ni galería, lo último que se cambió tiene un error: se deshace y listo.
+
+Las fotos se guardan en la carpeta imagenes y en datos.js se escribe su nombre.
+Sirven JPG, PNG y WEBP. Medidas que se ven bien:
+  - Foto de los muchachos (portada): horizontal, 1920 x 1080 o más, con todos al centro.
+  - Fundadores: vertical o cuadrada, 800 px o más.
+  - Galería: horizontal, 1300 px o más. La primera sale en grande.
+Conviene que ninguna pase de 500 KB, para que cargue rápido en celular.
+
+
+FOTO DE DISCORD DE LOS FUNDADORES
+  1. En Discord: Ajustes, Avanzado, activar "Modo de desarrollador".
+  2. Clic derecho en la persona, "Copiar ID del usuario".
+  3. Pegar ese número en "discordId" del fundador, en datos.js.
+La foto se actualiza sola cuando la persona la cambia. Depende de servicios gratuitos de terceros
+(japi.rest, Lanyard y dcdn.dstn.to). Si algún día fallan, se ve la foto guardada en "foto".
+
+
+LINK DEL DISCORD
+En datos.js, en "discord", va una invitación que no venza y sin límite de usos.
+Con eso aparecen los botones, la cantidad de miembros y el ícono real del servidor como logo.
+
+
+DÓNDE ESTÁ PUBLICADA
+Página:       https://tomazx.github.io/el-sindicato/
+Repositorio:  https://github.com/Tomazx/el-sindicato
+Es gratis (GitHub Pages). Las solicitudes se copian y se pegan en el Discord.
+
+
+ACTUALIZARLA DESDE EL NAVEGADOR
+Hay que entrar a GitHub con la cuenta dueña del repositorio.
+  1. En el repositorio, abrir datos.js y tocar el lápiz (Edit this file).
+  2. Cambiar lo que haga falta y tocar "Commit changes".
+  3. En un par de minutos queda publicado. Si se ve lo antiguo, esperar 10 minutos o recargar con Ctrl + F5.
+Para subir fotos: abrir la carpeta imagenes, "Add file", "Upload files", y después escribir su nombre en datos.js.
+Todo lo que se sube ahí es público: nunca poner claves ni el link del webhook.
+
+Si algún día cambia de dirección, en index.html hay que cambiar https://tomazx.github.io/el-sindicato/
+por la nueva (sale tres veces, arriba). Así sigue apareciendo la imagen grande al pegar el link en Discord.
+
+
+QUE LAS SOLICITUDES LLEGUEN SOLAS (opcional)
+GitHub no puede hacerlo. Hay que publicar este mismo repositorio en Cloudflare Pages, que también tiene plan gratis.
+  1. En el Discord, crear un canal PRIVADO para los encargados. Las solicitudes traen edad y país.
+  2. En ese canal: Editar canal, Integraciones, Webhooks, Nuevo webhook, Copiar URL.
+  3. En Cloudflare, en el proyecto: Settings, Variables and Secrets, Add.
+     Nombre: DISCORD_WEBHOOK. Valor: la URL copiada. Marcarla como secreta (Encrypt).
+  4. En datos.js cambiar envioDirecto: false por envioDirecto: true.
+  5. Volver a publicar y mandar una solicitud de prueba desde la dirección de Cloudflare.
+La URL del webhook no se comparte ni se escribe en la página: quien la tenga puede escribir en el canal.
+Si se filtra, se borra ese webhook en Discord y se crea otro.
+Si el envío falla, la página ofrece copiar la solicitud para que nadie la pierda.
+
+La edad mínima (13, la que pide Discord) se cambia en datos.js y también arriba en functions/api/solicitud.js.
+
+
+QUÉ ES CADA ARCHIVO
+  index.html    la página
+  datos.js      los textos, las fotos y los enlaces
+  estilo.css    el diseño
+  pagina.js     lo que la hace funcionar
+  functions/    recibe las solicitudes (solo lo usa Cloudflare)
+  imagenes/     las fotos y el emblema
